@@ -15,7 +15,6 @@ import {
 } from '../../database/database.types.js';
 
 export class CreateTaskDto {
-  // Пока нет авторизации, владелец передаётся явно. Потом будет браться из токена.
   @IsUUID()
   userId: string;
 

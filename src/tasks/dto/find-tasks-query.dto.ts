@@ -20,7 +20,6 @@ export class FindTasksQueryDto {
   @IsIn(TASK_LEVELS)
   level?: TaskLevel;
 
-  // Query-параметры приходят строками, @Type превращает их в числа.
   @IsOptional()
   @Type(() => Number)
   @IsInt()

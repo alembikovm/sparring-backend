@@ -1,17 +1,10 @@
 #!/usr/bin/env node
-// Демо поиска по смыслу: без базы, только модель и косинусная близость.
-//
-//   npm run embeddings:demo                      — запрос по умолчанию
-//   npm run embeddings:demo -- "свой запрос"
-//
-// Та же модель и те же префиксы, что в src/embeddings/embeddings.service.ts.
 import { env, pipeline } from '@huggingface/transformers';
 
 env.cacheDir = '.cache/models';
 
 const query = process.argv[2] ?? 'задача на рекурсию';
 
-// Маленькая «база знаний» — как будто это задачи из таблицы tasks.
 const passages = [
   'Reverse a singly linked list in place',
   'Напишите функцию, которая вычисляет факториал числа рекурсивно',
@@ -33,7 +26,6 @@ const embed = async (text) =>
     (await extractor(text, { pooling: 'mean', normalize: true })).data,
   );
 
-// Векторы нормализованы (длина 1), поэтому косинус = скалярное произведение.
 const cosine = (a, b) => a.reduce((sum, x, i) => sum + x * b[i], 0);
 
 const q = await embed(`query: ${query}`);

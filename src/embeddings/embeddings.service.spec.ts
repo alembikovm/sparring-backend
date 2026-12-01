@@ -6,14 +6,11 @@ import {
   toPgVector,
 } from './embeddings.service.js';
 
-// Настоящая модель весит ~130 МБ и считает сотни миллисекунд — в unit-тестах
-// подменяем её функцией, которая «возвращает вектор».
 vi.mock('@huggingface/transformers', () => ({
   env: {},
   pipeline: vi.fn(),
 }));
 
-// vi.mocked(pipeline) упирается в тот же TS2590, что и в сервисе.
 const pipeline = realPipeline as unknown as Mock;
 
 describe('EmbeddingsService', () => {

@@ -1,11 +1,4 @@
 #!/usr/bin/env node
-// Проверка правил проекта (см. CLAUDE.md, раздел «Правила проекта»).
-//
-//   node scripts/check-rules.mjs          — проверить весь проект
-//   node scripts/check-rules.mjs --hook   — режим хука Claude Code: JSON события
-//                                           приходит в stdin, при нарушениях
-//                                           exit 2 и описание в stderr — Claude
-//                                           получает его и исправляет.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 
@@ -38,7 +31,6 @@ const RULES = [
         }
       });
 
-      // Ищем именно импорт модуля, а не упоминание в комментарии.
       const bootsRealDb =
         /import\s*\{[^}]*\b(AppModule|DatabaseModule)\b[^}]*\}\s*from/.exec(
           source,
@@ -72,7 +64,7 @@ function checkFiles(files) {
     try {
       source = readFileSync(file, 'utf8');
     } catch {
-      continue; // файл удалён
+      continue;
     }
     for (const rule of RULES) {
       if (!rule.appliesTo(rel)) continue;
@@ -98,15 +90,12 @@ function format(violations) {
 if (process.argv.includes('--hook')) {
   const input = JSON.parse(readFileSync(0, 'utf8') || '{}');
   const editedFile = input.tool_input?.file_path;
-  // PostToolUse — проверяем только что изменённый файл, Stop — весь проект.
   const violations = checkFiles(
     editedFile ? [resolve(editedFile)] : walk(ROOT),
   );
   if (violations.length === 0) process.exit(0);
 
   if (input.hook_event_name === 'Stop' && input.stop_hook_active) {
-    // Уже возвращали на исправление в этом ходе — не зацикливаемся,
-    // но показываем пользователю, что нарушения остались.
     console.log(JSON.stringify({ systemMessage: format(violations) }));
     process.exit(0);
   }

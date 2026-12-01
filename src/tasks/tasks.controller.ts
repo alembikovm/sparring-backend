@@ -31,13 +31,11 @@ export class TasksController {
     return this.tasksService.findAll(query);
   }
 
-  // Объявлен до :id, иначе /tasks/search попал бы в findOne как id = 'search'.
   @Get('search')
   search(@Query() query: SearchTasksQueryDto) {
     return this.tasksService.search(query);
   }
 
-  // ParseUUIDPipe: на /tasks/abc ответ 400, а не ошибка Postgres про формат uuid.
   @Get(':id')
   findOne(@Param('id', ParseUUIDPipe) id: string) {
     return this.tasksService.findOne(id);

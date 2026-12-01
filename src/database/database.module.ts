@@ -18,7 +18,6 @@ import { Database } from './database.js';
               max: 10,
             }),
           }),
-          // В коде camelCase (starterCode), в базе snake_case (starter_code).
           plugins: [new CamelCasePlugin()],
         }),
     },

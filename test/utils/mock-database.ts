@@ -12,21 +12,6 @@ import { Database } from '../../src/database/database.js';
 
 type ExecuteQuery = (query: CompiledQuery) => Promise<QueryResult<unknown>>;
 
-/**
- * Мок базы для тестов (правило R1 в CLAUDE.md).
- *
- * Это настоящий Kysely с теми же диалектом и плагинами, что в DatabaseModule,
- * поэтому сервисы строят тот же SQL, что и в проде. Но соединения нет: каждый
- * запрос попадает в `executeQuery` — `vi.fn()`, которому тест говорит, что
- * «вернула база», и по которому проверяет, какой SQL ушёл.
- *
- *   const { db, executeQuery } = createMockDatabase();
- *   executeQuery.mockResolvedValueOnce({ rows: [task] });
- *   ...
- *   expect(executeQuery.mock.calls[0][0].sql).toContain('insert into "tasks"');
- *
- * По умолчанию любой запрос возвращает пустой результат.
- */
 export function createMockDatabase() {
   const executeQuery = vi
     .fn<ExecuteQuery>()
@@ -58,7 +43,6 @@ export function createMockDatabase() {
   return { db, executeQuery };
 }
 
-/** SQL и параметры n-го запроса (с нуля), отправленного в мок-базу. */
 export function sentQuery(
   executeQuery: ReturnType<typeof createMockDatabase>['executeQuery'],
   n = 0,

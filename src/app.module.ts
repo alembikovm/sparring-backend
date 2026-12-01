@@ -12,10 +12,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
 @Module({
   imports: [
-    // Читает .env, если он есть; переменные окружения процесса имеют приоритет.
     ConfigModule.forRoot({ isGlobal: true }),
-    // Distributed tracing, auto-correlated logs, request/job metrics, error
-    // telemetry, alarms, and more — out of the box. Sign up at https://observe.nestjs.com
     ObserveModule.forRoot({
       appKey: 'YOUR_APP_KEY',
       appSecret: 'YOUR_APP_SECRET',
@@ -27,14 +24,12 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
   controllers: [AppController, HealthController],
   providers: [
     AppService,
-    // Глобальная валидация DTO. Через APP_PIPE, а не app.useGlobalPipes() в
-    // main.ts, чтобы она работала и в e2e-тестах, которые собирают AppModule.
     {
       provide: APP_PIPE,
       useValue: new ValidationPipe({
-        whitelist: true, // выкидывать поля, которых нет в DTO
-        forbidNonWhitelisted: true, // ...и отвечать 400, если они пришли
-        transform: true, // превращать body/query в экземпляры DTO с нужными типами
+        whitelist: true,
+        forbidNonWhitelisted: true,
+        transform: true,
       }),
     },
   ],

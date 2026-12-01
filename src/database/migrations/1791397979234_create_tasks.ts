@@ -1,6 +1,5 @@
 import { sql, type Kysely } from 'kysely';
 
-// `any` is required here since migrations should be frozen in time.
 export async function up(db: Kysely<any>): Promise<void> {
   await db.schema
     .createTable('tasks')
@@ -15,7 +14,6 @@ export async function up(db: Kysely<any>): Promise<void> {
     .addColumn('title', 'text', (col) => col.notNull())
     .addColumn('prompt', 'text', (col) => col.notNull())
     .addColumn('starter_code', 'text', (col) => col.notNull().defaultTo(''))
-    // true — задача по описанию пользователя, false — сгенерирована по теме/уровню
     .addColumn('is_custom', 'boolean', (col) => col.notNull().defaultTo(false))
     .addColumn('created_at', 'timestamptz', (col) =>
       col.notNull().defaultTo(sql`now()`),

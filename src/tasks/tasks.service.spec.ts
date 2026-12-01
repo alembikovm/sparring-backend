@@ -254,7 +254,6 @@ describe('TasksService', () => {
         ['Vue. A\na'],
         ['CSS. B\nb'],
       ]);
-      // один select + по upsert на задачу
       expect(mock.executeQuery).toHaveBeenCalledTimes(3);
     });
   });

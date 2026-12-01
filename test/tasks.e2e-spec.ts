@@ -8,8 +8,6 @@ import { EmbeddingsService } from '../src/embeddings/embeddings.service.js';
 import { createMockDatabase, sentQuery } from './utils/mock-database.js';
 import { createMockEmbeddings } from './utils/mock-embeddings.js';
 
-// HTTP-слой целиком (маршруты, ValidationPipe, ParseUUIDPipe, коды ответов)
-// поверх мок-базы: что «вернула база», задаёт тест.
 describe('Tasks (e2e)', () => {
   let app: INestApplication<App>;
   let mock: ReturnType<typeof createMockDatabase>;
@@ -23,7 +21,6 @@ describe('Tasks (e2e)', () => {
     title: 'Counter',
     prompt: 'Make a counter component',
   };
-  // Строка в том виде, в каком её отдаёт Postgres (snake_case).
   const taskRow = {
     id: taskId,
     user_id: userId,
@@ -43,7 +40,6 @@ describe('Tasks (e2e)', () => {
     })
       .overrideProvider(Database)
       .useValue(mock.db)
-      // без подмены первый же POST /tasks загрузил бы настоящую модель
       .overrideProvider(EmbeddingsService)
       .useValue(createMockEmbeddings())
       .compile();

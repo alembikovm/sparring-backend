@@ -1,9 +1,5 @@
 import type { Generated, Insertable, Selectable, Updateable } from 'kysely';
 
-// Описание таблиц для Kysely: ключ — имя таблицы, значение — интерфейс строки.
-// Имена в camelCase: CamelCasePlugin (database.module.ts) переводит их в
-// snake_case колонок базы и обратно.
-// Generated<T> — колонка с DEFAULT в базе: при insert её можно не передавать.
 export interface UsersTable {
   id: Generated<string>;
   email: string;
@@ -11,7 +7,6 @@ export interface UsersTable {
   createdAt: Generated<Date>;
 }
 
-// Те же значения проверяет CHECK в миграции create_tasks.
 export const TASK_TOPICS = [
   'JavaScript',
   'React',
@@ -63,7 +58,6 @@ export interface EvaluationsTable {
 
 export interface TaskEmbeddingsTable {
   taskId: string;
-  // pgvector принимает и отдаёт вектор строкой вида '[0.1,0.2,...]'
   embedding: string;
   model: string;
   createdAt: Generated<Date>;

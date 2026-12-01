@@ -1,13 +1,11 @@
 import { sql, type Kysely } from 'kysely';
 
-// `any` is required here since migrations should be frozen in time.
 export async function up(db: Kysely<any>): Promise<void> {
   await db.schema
     .createTable('evaluations')
     .addColumn('id', 'uuid', (col) =>
       col.primaryKey().defaultTo(sql`gen_random_uuid()`),
     )
-    // unique — у одной отправки одна оценка (1:1)
     .addColumn('submission_id', 'uuid', (col) =>
       col.notNull().unique().references('submissions.id').onDelete('cascade'),
     )
@@ -17,7 +15,6 @@ export async function up(db: Kysely<any>): Promise<void> {
     )
     .addColumn('feedback', 'text', (col) => col.notNull())
     .addColumn('tips', sql`text[]`, (col) => col.notNull().defaultTo(sql`'{}'`))
-    // какая модель оценивала, например claude-sonnet-5
     .addColumn('model', 'text', (col) => col.notNull())
     .addColumn('created_at', 'timestamptz', (col) =>
       col.notNull().defaultTo(sql`now()`),
