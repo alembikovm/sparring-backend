@@ -4,6 +4,19 @@ export interface UsersTable {
   id: Generated<string>;
   email: string;
   name: string;
+  passwordHash: string | null;
+  createdAt: Generated<Date>;
+}
+
+export type User = Selectable<UsersTable>;
+export type NewUser = Insertable<UsersTable>;
+
+export interface RefreshTokensTable {
+  id: Generated<string>;
+  userId: string;
+  tokenHash: string;
+  expiresAt: Date;
+  revokedAt: Date | null;
   createdAt: Generated<Date>;
 }
 
@@ -65,6 +78,7 @@ export interface TaskEmbeddingsTable {
 
 export interface DB {
   users: UsersTable;
+  refreshTokens: RefreshTokensTable;
   tasks: TasksTable;
   submissions: SubmissionsTable;
   evaluations: EvaluationsTable;
