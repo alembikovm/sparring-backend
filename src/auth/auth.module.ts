@@ -3,6 +3,8 @@ import { ConfigService } from '@nestjs/config';
 import { JwtModule } from '@nestjs/jwt';
 import { PasswordService } from './password.service.js';
 import { TokensService } from './tokens.service.js';
+import { AuthService } from './auth.service.js';
+import { AuthController } from './auth.controller.js';
 
 @Module({
   imports: [
@@ -16,7 +18,8 @@ import { TokensService } from './tokens.service.js';
       }),
     }),
   ],
-  providers: [PasswordService, TokensService],
+  providers: [PasswordService, TokensService, AuthService],
   exports: [PasswordService, TokensService],
+  controllers: [AuthController],
 })
 export class AuthModule {}
